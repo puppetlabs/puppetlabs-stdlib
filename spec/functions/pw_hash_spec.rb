@@ -56,6 +56,7 @@ describe 'pw_hash' do
     it { is_expected.to run.with_params('password', 'bcrypt-a', '1234').and_raise_error(ArgumentError, %r{characters in salt must match}) }
     it { is_expected.to run.with_params('password', 'bcrypt-x', '1234').and_raise_error(ArgumentError, %r{characters in salt must match}) }
     it { is_expected.to run.with_params('password', 'bcrypt-y', '1234').and_raise_error(ArgumentError, %r{characters in salt must match}) }
+    it { is_expected.to run.with_params('password', 'yescrypt', 'j9T$sa#lt').and_raise_error(ArgumentError, %r{characters in salt must match}) }
   end
 
   context 'when the third argument has an invalid strength parameter for bcrypt' do
@@ -99,6 +100,19 @@ describe 'pw_hash' do
     end
   else
     pending('Only testing bcrypt results where crypt(3) supports bcrypt')
+  end
+
+  if crypt_supports?('$y$j9T$abcdefghijklmnopqrst')
+    context 'when running on platform with yescrypt' do
+      it { is_expected.to run.with_params('password', 'yescrypt', 'j9T$salt').and_return('$y$j9T$salt$Cw3H19laQT.rHIYMLvuoUzLb8st7PboO9rfxAylYPx9') }
+    end
+
+    context 'when the third argument has an invalid salt for yescrypt' do
+      it { is_expected.to run.with_params('password', 'yescrypt', 'abc$').and_raise_error(ArgumentError, %r{invalid yescrypt parameters or salt}) }
+      it { is_expected.to run.with_params('password', 'yescrypt', 'j9T$foo').and_raise_error(ArgumentError, %r{invalid yescrypt parameters or salt}) }
+    end
+  else
+    pending('Only testing yescrypt results where crypt(3) supports yescrypt')
   end
 
   if RUBY_PLATFORM == 'java' || crypt_supports?('$1$1')
