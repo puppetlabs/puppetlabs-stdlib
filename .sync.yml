@@ -7,6 +7,10 @@
   cop_overrides:
     Style/HashSyntax:
       EnforcedShorthandSyntax: either
+    # Keep `*args, &block`: `call_function('x', ...)` (leading arg + `...`) is a
+    # syntax error before Ruby 2.7.3 and on JRuby 9.3 (Puppet Server 7).
+    Style/ArgumentsForwarding:
+      Enabled: false
     # rubocop-hash_inspect 0.2.0 crashes (invalid byte sequence in UTF-8) on the
     # binary string literals these specs pass; nothing here is Hash#inspect output.
     HashInspect/LegacyHashInspectFormat:
