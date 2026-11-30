@@ -9,7 +9,7 @@ plugins:
 AllCops:
   NewCops: enable
   DisplayCopNames: true
-  TargetRubyVersion: 3.1
+  TargetRubyVersion: 2.7
   Include:
   - "**/*.rb"
   Exclude:
@@ -155,8 +155,6 @@ Lint/BooleanSymbol:
   - spec/**/*.rb
 Style/HashSyntax:
   EnforcedShorthandSyntax: either
-Style/ArgumentsForwarding:
-  Enabled: false
 HashInspect/LegacyHashInspectFormat:
   Exclude:
   - spec/functions/crc32_spec.rb

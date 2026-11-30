@@ -3,14 +3,14 @@
   delete: true
 ".rubocop.yml":
   include_todos: true
+  # Puppet Server 8/9 still manage Puppet 7 agents (Ruby 2.7), and stdlib's
+  # facts, types, providers and Deferred functions run on the agent. Keep
+  # rubocop from suggesting or autocorrecting to Ruby 3.x-only syntax.
+  TargetRubyVersion: 2.7
   # cop settings the module set by hand (MODULES-11997 pdk update)
   cop_overrides:
     Style/HashSyntax:
       EnforcedShorthandSyntax: either
-    # Keep `*args, &block`: `call_function('x', ...)` (leading arg + `...`) is a
-    # syntax error before Ruby 2.7.3 and on JRuby 9.3 (Puppet Server 7).
-    Style/ArgumentsForwarding:
-      Enabled: false
     # rubocop-hash_inspect 0.2.0 crashes (invalid byte sequence in UTF-8) on the
     # binary string literals these specs pass; nothing here is Hash#inspect output.
     HashInspect/LegacyHashInspectFormat:
