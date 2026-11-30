@@ -155,6 +155,8 @@ Lint/BooleanSymbol:
   - spec/**/*.rb
 Style/HashSyntax:
   EnforcedShorthandSyntax: either
+Style/ArgumentsForwarding:
+  Enabled: false
 HashInspect/LegacyHashInspectFormat:
   Exclude:
   - spec/functions/crc32_spec.rb
