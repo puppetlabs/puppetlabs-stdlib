@@ -2771,10 +2771,28 @@ hash types are:
 |bcrypt-a |2a    |bug compatible       |
 |bcrypt-x |2x    |bug compatible       |
 |bcrypt-y |2y    |historic alias for 2b|
+|yescrypt |y     |                     |
 
-The third argument to this function is the salt to use. For bcrypt-type hashes,
-the first two characters of the salt represent a strength parameter, with a value
-between 4 and 31 inclusive.
+The third argument to this function is the salt to use.
+
+**bcrypt**
+
+For bcrypt-type hashes, the first two characters of the salt represent a
+strength parameter, with a value between 4 and 31 inclusive.
+
+**yescrypt**
+
+For yescrypt, the characters preceding the first `$` are the encoded
+parameters. The `j9T` parameter string is commonly used and corresponds to
+the "Large and slow" profile described in the yescrypt documentation.
+
+Unlike bcrypt salts, a yescrypt salt cannot be an arbitrary string of
+characters from the permitted alphabet. Its encoded form must represent a
+whole number of bytes; consequently, some lengths or final characters may
+be rejected by crypt(3).
+
+See the yescrypt PARAMETERS documentation:
+https://github.com/openwall/yescrypt/blob/main/PARAMETERS
 
 > *Note:*: this uses the Puppet Server's implementation of crypt(3). If your
   environment contains several different operating systems, ensure that they
@@ -2798,10 +2816,28 @@ hash types are:
 |bcrypt-a |2a    |bug compatible       |
 |bcrypt-x |2x    |bug compatible       |
 |bcrypt-y |2y    |historic alias for 2b|
+|yescrypt |y     |                     |
 
-The third argument to this function is the salt to use. For bcrypt-type hashes,
-the first two characters of the salt represent a strength parameter, with a value
-between 4 and 31 inclusive.
+The third argument to this function is the salt to use.
+
+**bcrypt**
+
+For bcrypt-type hashes, the first two characters of the salt represent a
+strength parameter, with a value between 4 and 31 inclusive.
+
+**yescrypt**
+
+For yescrypt, the characters preceding the first `$` are the encoded
+parameters. The `j9T` parameter string is commonly used and corresponds to
+the "Large and slow" profile described in the yescrypt documentation.
+
+Unlike bcrypt salts, a yescrypt salt cannot be an arbitrary string of
+characters from the permitted alphabet. Its encoded form must represent a
+whole number of bytes; consequently, some lengths or final characters may
+be rejected by crypt(3).
+
+See the yescrypt PARAMETERS documentation:
+https://github.com/openwall/yescrypt/blob/main/PARAMETERS
 
 > *Note:*: this uses the Puppet Server's implementation of crypt(3). If your
   environment contains several different operating systems, ensure that they
@@ -3080,10 +3116,6 @@ Type: Ruby 4.x API
 
 Run a CRC32 calculation against a given value.
 
-* **Note** The CRC32 algorithm can easily generate collisions,
-but may be useful for generating sharding, describing
-secrets, or seeding nonce values.
-
 #### Examples
 
 ##### Check a simple string value
@@ -3107,7 +3139,7 @@ stdlib::crc32(100.00000) == 'a3fd429a'
 
 #### `stdlib::crc32(Variant[ScalarData, Sensitive[ScalarData], Binary, Sensitive[Binary]] $my_data)`
 
-The stdlib::crc32 function.
+Run a CRC32 calculation against a given value.
 
 Returns: `String` String
 
@@ -4024,7 +4056,7 @@ stdlib::sha256(100.00000) == '43b87f618caab482ebe4976c92bcd6ad308b48055f1c27b4c5
 
 #### `stdlib::sha256(Variant[ScalarData, Sensitive[ScalarData], Binary, Sensitive[Binary]] $my_data)`
 
-The stdlib::sha256 function.
+Run a SHA256 calculation against a given value.
 
 Returns: `String` String
 
@@ -4279,7 +4311,7 @@ file { '/tmp/my.json':
 
 #### `stdlib::to_json(Any $data)`
 
-The stdlib::to_json function.
+Convert a data structure and output to JSON
 
 Returns: `String` Converted data to JSON
 
@@ -4584,7 +4616,7 @@ file { '/tmp/my.yaml':
 
 #### `stdlib::to_yaml(Any $data, Optional[Hash] $options)`
 
-The stdlib::to_yaml function.
+Convert a data structure and output it as YAML
 
 Returns: `String` The YAML document
 
