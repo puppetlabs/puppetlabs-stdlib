@@ -133,20 +133,18 @@ DOC
     # can support bcrypt or SHA-512 without MD5. Weak implementations (MS Windows,
     # JRuby < 1.7.17, DES-only crypt) ignore the "$id$" prefix and return a
     # traditional DES hash, and some return NULL (Errno::EINVAL) for an unknown id.
-    begin
-      result = password.crypt(salt)
+    crypt = ->(password, crypt_salt) do
+      password.crypt(crypt_salt)
     rescue Errno::EINVAL
-      result = nil
+      nil
     end
+    result = crypt.call(password, salt)
 
     unless result&.start_with?("$#{hash_type[:prefix]}$")
       if args[1].casecmp('yescrypt').zero?
-        begin
-          yescrypt_probe = ''.crypt('$y$j9T$')
-        rescue Errno::EINVAL
-          yescrypt_probe = nil
-        end
+        yescrypt_probe = crypt.call('', '$y$j9T$')
         raise Puppet::ParseError, 'system does not support enhanced salts' if yescrypt_probe.nil?
+
         raise ArgumentError, 'pw_hash(): invalid yescrypt parameters'
       end
 
