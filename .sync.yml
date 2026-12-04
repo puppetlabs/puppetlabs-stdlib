@@ -3,6 +3,10 @@
   delete: true
 ".rubocop.yml":
   include_todos: true
+  # Puppet Server 8/9 still manage Puppet 7 agents (Ruby 2.7), and stdlib's
+  # facts, types, providers and Deferred functions run on the agent. Keep
+  # rubocop from suggesting or autocorrecting to Ruby 3.x-only syntax.
+  TargetRubyVersion: 2.7
   # cop settings the module set by hand (MODULES-11997 pdk update)
   cop_overrides:
     Style/HashSyntax:
