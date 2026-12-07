@@ -12,7 +12,7 @@ describe 'stdlib::xml_encode' do
   describe 'for XML text' do
     let(:expected_result) { 'this is "my" complicated &lt;String&gt;' }
 
-    context 'with `type` parameter not explicity set' do
+    context 'with `type` parameter not explicitly set' do
       it { is_expected.to run.with_params(string).and_return(expected_result) }
     end
 
@@ -23,5 +23,15 @@ describe 'stdlib::xml_encode' do
 
   describe 'for XML attributes' do
     it { is_expected.to run.with_params(string, 'attr').and_return('"this is &quot;my&quot; complicated &lt;String&gt;"') }
+  end
+
+  describe 'with a Sensitive string' do
+    context 'with `type` parameter not explicitly set' do
+      it { is_expected.to run.with_params(sensitive(string)).and_return(sensitive('this is "my" complicated &lt;String&gt;')) }
+    end
+
+    context 'with `type` parameter set to `attr`' do
+      it { is_expected.to run.with_params(sensitive(string), 'attr').and_return(sensitive('"this is &quot;my&quot; complicated &lt;String&gt;"')) }
+    end
   end
 end
