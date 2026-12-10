@@ -9,7 +9,7 @@ plugins:
 AllCops:
   NewCops: enable
   DisplayCopNames: true
-  TargetRubyVersion: 3.1
+  TargetRubyVersion: 2.7
   Include:
   - "**/*.rb"
   Exclude:
